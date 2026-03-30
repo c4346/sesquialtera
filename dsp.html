@@ -1,2 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesquialtera</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+
+
+<body>
+    <main class="container">
+
+        <aside class="column left">
+            <div class="block profile-block">
+                <img id="randomProfile" src="" alt="Random Profile Image">
+                <script src="./js/profile.js"></script>
+            </div>
+            <nav class="block" style="position: fixed;">
+                <p>Index:</p>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="projects.html">My Projects</a></li>
+                    <li><a href="cv.html"> My CV </a></li>
+                </ul>
+            </nav>
+        </aside>
+
+
+        <section class="middle">
+            <div class="container" style="grid-template-columns: 1fr;">
+
+                <div class="block" style="text-align: center;">
+                    <h1>DSP Encryption Suite</h1>
+                    <p>github.com/something</p>
+
+                </div>
+
+
+                <div class="block" style="text-align: left;">
+                    <h2>Overview:</h2>
+                    <p> This project consists of two MATLAB scripts using frequency-domain scrambling methods to functionally encrypt an arbitrary signal. The number of bands, the bandwidth of the individual bands and total bandwidth can be adjusted.
+                    </p>
+                    <div class="container" style="grid-template-columns: 1fr 1fr;">
+
+                        <img src="./images/dsp/Original_unscrambled.png" width="400" height="400">
+
+
+                        <img src="./images/dsp/Original_scrambled.png" width="400" height="400">
+
+                    </div>
+                    <p style="text-align: center;">
+                        Original audio vs Scrambled audio:
+                    </p>
+
+                    <audio controls>
+                        <source src="./images/dsp/demo.wav" type="audio/wav">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <audio controls>
+                        <source src="./images/dsp/scrambled_speech_function.wav" type="audio/wav">
+                        Your browser does not support the audio element.
+                    </audio>
+
+                </div>
+
+
+                <div class="block" style="text-align: left;">
+                    <h2>How it works</h2>
+                    <p>
+                        The system encrypts a signal by using a filter to select a certain frequency range, modulates the band by a cosine wave at a specified "key" frequency, and repeats the process for the whole signal. The decryptor simply does the process in reverse; it
+                        filters the scrambled signal based on the key, and remodulates it to the original position.
+                    </p>
+                    <div class="container" style="grid-template-columns: 1fr 1fr;">
+
+                        <img src="./images/dsp/FIR.png" width="400" height="400">
+
+
+                        <img src="./images/dsp/IIR.png" width="400" height="400">
+
+                    </div>
+
+                    <p>
+                        The FIR filter is used to isolate the bands, and the IIR filter is used to eliminate the unwanted sideband from the modulation.
+                    </p>
+
+                </div>
+
+                <div class="block" style="text-align: left;">
+                    <h2> Data Scrambling</h2>
+
+                    <p>
+                        The use of scrambling for analog signals is not a new technology. First used during WW2, analog voice scrambling can be decoded by hand using a spectrogram and patience. However, this is not the only use case for this analog method of scrambling.
+                    </p>
+
+                    <p>
+                        Digital data signals can be scrambled and descrambled with the same fidelity as analog signals. Adding this layer of encryption on top of an already existing encryption system can obfuscate the protocol used to transmit a given signal.
+                    </p>
+
+                    <p>
+                        To demonstrate this, I encoded a base image over SSTV, scrambled the signal and descrambled it to recover the original. The results can be seen below:
+                    </p>
+                    <div class="container" style="grid-template-columns: 1fr 1fr 1fr;">
+
+                        <img src="./images/dsp/sstv_orig.png" width="400" height="400">
+
+
+                        <img src="./images/dsp/sstv_scrambled.png" width="400" height="400">
+
+                        <img src="./images/dsp/sstv_recovered.png" width="400" height="400">
+
+                    </div>
+                </div>
+        </section>
+
+
+</body>
+
+</html>
