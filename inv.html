@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesquialtera</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+
+<body>
+    <main class="container">
+
+        <aside class="column left">
+            <div class="block profile-block">
+                <img id="randomProfile" src="" alt="Random Profile Image">
+                <script src="./js/profile.js"></script>
+            </div>
+            <nav class="block" style="position: fixed;">
+                <p>Index:</p>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="projects.html">My Projects</a></li>
+                    <li><a href="cv.html"> My CV </a></li>
+                </ul>
+            </nav>
+        </aside>
+
+
+        <section class="middle">
+            <div class="container" style="grid-template-columns: 1fr;">
+
+                <div class="block" style="text-align: center;">
+                    <h1>Inverse Design of a SiPh Y Splitter</h1>
+                    <p></p>
+
+                </div>
+
+
+                <div class="block" style="text-align: left;">
+                    <h2>Overview:</h2>
+                    <p> This project uses the Lumerical suite and the Lumopt API to optimize the design of an optical y-splitter using topology optimization. The Y-splitter is designed for a wavelength of 1.55μm, with dimensions of 2.9x3.9 μm. The topology
+                        optimizer has a built-in filter for the DFM stage, which corresponds to a minimum-feature size of around R/2. For the displayed optimization runs, the R value used was 200nm.
+                    </p>
+
+                    <img src="./images/inv/forwardOptimized.png" width="600" height="400">
+
+                </div>
+
+
+                <div class="block" style="text-align: left;">
+                    <h2>Optimization Process</h2>
+                    <p>
+                        The LumOpt topology optimization library was used to conduct the optimization, using the Mode Match figure of merit.
+                    </p>
+                    <img src="./images/inv/invgif.gif" width="600" height="400">
+                    <p>
+                        The output shows complete binarization, while conforming to a minimum feature size that is specified by the filter value.
+                    </p>
+
+                </div>
+
+                <div class="block" style="text-align: left;">
+                    <h2> Results</h2>
+
+                    <p>
+                        Upon completion of the optimization, the resulting forward optimized topology was analyzed using the Lumerical port objects to find the S parameters. The input return loss of the splitter (S11) has a magnitude of 1x10^-4, indicating low refelction. The
+                        magnitude of the transmission S21 has a normalized power transmission of approximately 0.93. The results are shown in the logarithmic plot below.
+                    </p>
+
+                    <img src="./images/inv/sparams.png" width="800" height="800">
+
+                    <p>
+                        The power transmission pattern and field propagation pattern are shown below
+                    </p>
+
+                    <div class="container" style="grid-template-columns: 1fr 1fr;">
+
+                        <img src="./images/inv/power.png" width="600" height="600">
+
+
+                        <img src="./images/inv/prop.gif" width="400" height="400">
+
+                    </div>
+                </div>
+        </section>
+
+
+</body>
